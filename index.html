@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#10182b">
+  <meta name="description" content="Guia rápido das ativações da CCXP26: atividades, como participar, brindes e histórico por marca.">
+  <link rel="icon" href="data:,">
+  <title>Guia de Ativações CCXP26</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #0b1020;
+      --panel: #151f34;
+      --panel-soft: #1b2942;
+      --line: #34425d;
+      --text: #f5f7fb;
+      --muted: #bac6d9;
+      --gold: #ffd16a;
+      --blue: #a9ceff;
+      --green: #9bf0c4;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--bg); color: var(--text); font: 15px/1.55 system-ui, -apple-system, "Segoe UI", sans-serif; }
+    a { color: var(--blue); }
+    header { padding: 28px 17px 22px; background: linear-gradient(145deg, #1c2b50, #111a2e); border-bottom: 1px solid var(--line); }
+    .wrap, main, footer { width: min(100% - 26px, 1040px); margin-inline: auto; }
+    .eyebrow { color: var(--gold); font-size: 11px; font-weight: 800; letter-spacing: .14em; }
+    h1 { margin: 7px 0 10px; font-size: clamp(30px, 7vw, 44px); line-height: 1.08; }
+    header p { max-width: 700px; margin: 0; color: #c4cee0; }
+    .summary { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+    .summary span, .chip { padding: 6px 10px; border: 1px solid #ffffff24; border-radius: 999px; background: #ffffff12; font-size: 12px; }
+    main { padding: 18px 0 44px; }
+    .notice { margin-bottom: 12px; padding: 12px 14px; border: 1px solid #6c552b; border-radius: 12px; background: #302817; color: #ffe5a5; font-size: 13px; }
+    .notice a { color: var(--blue); }
+    .filters { position: sticky; z-index: 3; top: 0; margin-bottom: 14px; padding: 13px; border: 1px solid var(--line); border-radius: 14px; background: #10182bf2; box-shadow: 0 8px 24px #0003; backdrop-filter: blur(12px); }
+    .filter-grid { display: grid; grid-template-columns: minmax(190px, 2fr) repeat(3, minmax(130px, 1fr)); gap: 9px; }
+    label { display: grid; gap: 4px; color: var(--muted); font-size: 11px; font-weight: 700; }
+    input, select, button { min-width: 0; min-height: 42px; border: 1px solid #465775; border-radius: 9px; background: #121d32; color: var(--text); font: inherit; }
+    input, select { width: 100%; padding: 8px 10px; }
+    input::placeholder { color: #94a3b8; }
+    button { padding: 8px 12px; cursor: pointer; font-weight: 700; }
+    button:hover { border-color: var(--gold); }
+    button:focus-visible, input:focus-visible, select:focus-visible, a:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+    .filter-actions { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: 10px; }
+    #result-count { color: var(--muted); font-size: 13px; }
+    .secondary { background: transparent; }
+    .cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+    .card { min-width: 0; padding: 15px; border: 1px solid var(--line); border-radius: 15px; background: var(--panel); scroll-margin-top: 180px; }
+    .card[hidden] { display: none; }
+    .card-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }
+    h2 { margin: 0; font-size: 18px; line-height: 1.25; }
+    .brand { margin-top: 4px; color: var(--muted); font-size: 12px; }
+    .status { flex: 0 0 auto; padding: 5px 8px; border-radius: 20px; font-size: 10px; font-weight: 750; }
+    .status.yes { background: #174a39; color: var(--green); }
+    .status.unknown { background: #49381c; color: #ffdc92; }
+    .status.no { background: #303b4f; color: #d3dbea; }
+    .tags { display: flex; flex-wrap: wrap; gap: 6px; margin: 10px 0 12px; }
+    .chip { border: 0; border-radius: 7px; background: #1d3557; color: #c7dcff; }
+    .details { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; }
+    .details section { min-width: 0; padding: 10px 11px; border-radius: 10px; background: #ffffff08; }
+    .details h3, .history h3 { margin: 0 0 5px; color: var(--gold); font-size: 10px; letter-spacing: .08em; text-transform: uppercase; }
+    .details p, .history p { margin: 0; overflow-wrap: anywhere; white-space: pre-line; }
+    .details p { color: #e2e8f2; font-size: 13px; }
+    .history { margin-top: 11px; padding: 11px 12px; border: 1px solid #66502d; border-radius: 10px; background: #2a241b; }
+    .history h3 { font-size: 11px; letter-spacing: .04em; }
+    .history p { margin-bottom: 5px; color: #f0e4cf; font-size: 12px; }
+    .sources { color: var(--muted); font-size: 11px !important; }
+    .empty { padding: 26px 15px; border: 1px dashed var(--line); border-radius: 12px; color: var(--muted); text-align: center; }
+    footer { padding-bottom: 30px; color: var(--muted); font-size: 12px; }
+    @media (max-width: 760px) {
+      .filter-grid { grid-template-columns: 1fr 1fr; }
+      .filter-grid label:first-child { grid-column: 1 / -1; }
+      .cards { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 460px) {
+      .wrap, main, footer { width: min(100% - 20px, 1040px); }
+      .filter-grid { grid-template-columns: 1fr; }
+      .filter-grid label:first-child { grid-column: auto; }
+      .filters { position: static; }
+      .card-head { display: block; }
+      .status { display: inline-block; margin-top: 8px; }
+      .details { grid-template-columns: 1fr; }
+    }
+    @media print {
+      :root { color-scheme: light; }
+      body { background: #fff; color: #111; }
+      header { background: #fff; border-color: #aaa; }
+      header p, .brand, footer, #result-count { color: #333; }
+      .filters { display: none; }
+      .cards { display: block; }
+      .card { margin: 10px 0; break-inside: avoid; background: #fff; border-color: #aaa; }
+      .details section { background: #f4f4f4; }
+      .details p { color: #222; }
+      .history { background: #fff8ed; border-color: #c8b58e; }
+      .history p, .sources { color: #222; }
+      a { color: #164b8b; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap">
+      <div class="eyebrow">GUIA DE BOLSO · CCXP26</div>
+      <h1>Ativações e experiências</h1>
+      <p>Encontre rapidamente o que fazer, como participar e quais atividades indicam brindes ou prêmios. Use os filtros para planejar seu roteiro no evento.</p>
+      <div class="summary"><span id="total-summary">41 experiências da compilação inicial</span><span>Otimizado para celular</span><span>Filtros por marca, atividade e participação</span></div>
+    </div>
+  </header>
+  <main>
+    <div class="notice"><b>Escopo:</b> este guia contém as 41 experiências da compilação inicial, mas ainda não cobre todas as ativações listadas no site oficial — por exemplo, Pebolim da G3X, Plutokê, Arte colaborativa: Vilões da DC, Overpower, Jet e Sesi 80 anos. A lista oficial continua sendo atualizada; confira <a href="https://ccxp.com.br/experiencias/" target="_blank" rel="noopener noreferrer">a fonte oficial</a> para ver as experiências ausentes e confirmar horários, fila, estoque e regras. “Não informado” não significa que não haverá brinde. Histórico não é promessa de recompensa em 2026.</div>
+    <div class="notice"><b>Histórico de brindes:</b> os relatos anteriores são referências, não confirmação de brindes atuais. Estoques, mecânicas e condições variam; itens vendidos não são tratados como brindes.</div>
+    <section class="filters" aria-label="Filtros de experiências">
+      <div class="filter-grid">
+        <label for="search">Buscar experiência ou marca
+          <input id="search" type="search" placeholder="Ex.: Amazon, Harry Potter, foto" autocomplete="off">
+        </label>
+        <label for="brand-filter">Marca
+          <select id="brand-filter"><option value="">Todas as marcas</option></select>
+        </label>
+        <label for="activity-filter">Tipo de atividade
+          <select id="activity-filter"><option value="">Todas as atividades</option></select>
+        </label>
+        <label for="join-filter">Como participar
+          <select id="join-filter"><option value="">Todas as formas</option></select>
+        </label>
+        <label for="reward-filter">Recompensa em 2026
+          <select id="reward-filter">
+            <option value="">Todas</option>
+            <option value="yes">Recompensa indicada</option>
+            <option value="unknown">Não informado / incerto</option>
+          </select>
+        </label>
+      </div>
+      <div class="filter-actions"><span id="result-count" aria-live="polite"></span><button id="clear-filters" class="secondary" type="button">Limpar filtros</button></div>
+    </section>
+    <section id="cards" class="cards" aria-label="Lista de ativações"></section>
+    <p id="empty-state" class="empty" hidden>Nenhuma experiência encontrada com esses filtros. Tente remover algum filtro.</p>
+  </main>
+  <footer>
+    Fonte oficial: <a href="https://ccxp.com.br/experiencias/" target="_blank" rel="noopener noreferrer">ccxp.com.br/experiencias</a>. Os detalhes das ativações são de responsabilidade dos expositores. <button id="print-page" class="secondary" type="button">Imprimir / salvar em PDF</button>
+  </footer>
+  <script src="experiencias.js"></script>
+</body>
+</html>
