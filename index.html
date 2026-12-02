@@ -34,8 +34,9 @@
     .notice { margin-bottom: 12px; padding: 12px 14px; border: 1px solid #6c552b; border-radius: 12px; background: #302817; color: #ffe5a5; font-size: 13px; }
     .notice a { color: var(--blue); }
     .filters { position: sticky; z-index: 3; top: 0; margin-bottom: 14px; padding: 13px; border: 1px solid var(--line); border-radius: 14px; background: #10182bf2; box-shadow: 0 8px 24px #0003; backdrop-filter: blur(12px); }
-    .filter-grid { display: grid; grid-template-columns: minmax(190px, 2fr) repeat(3, minmax(130px, 1fr)); gap: 9px; }
+    .filter-grid { display: grid; grid-template-columns: minmax(160px, 2fr) repeat(5, minmax(105px, 1fr)); gap: 9px; }
     label { display: grid; gap: 4px; color: var(--muted); font-size: 11px; font-weight: 700; }
+    .filter-help { color: var(--muted); font-size: 10px; font-weight: 400; line-height: 1.35; }
     input, select, button { min-width: 0; min-height: 42px; border: 1px solid #465775; border-radius: 9px; background: #121d32; color: var(--text); font: inherit; }
     input, select { width: 100%; padding: 8px 10px; }
     input::placeholder { color: #94a3b8; }
@@ -130,6 +131,14 @@
             <option value="yes">Recompensa indicada</option>
             <option value="unknown">Não informado / incerto</option>
           </select>
+        </label>
+        <label for="sort-filter">Ordenar por
+          <select id="sort-filter" aria-describedby="sort-help">
+            <option value="catalog">Ordem do catálogo</option>
+            <option value="best-rewards">Melhores recompensas</option>
+            <option value="name">Nome (A–Z)</option>
+          </select>
+          <small id="sort-help" class="filter-help">Desempenho primeiro, depois itens e brindes; por fim, recompensas digitais. Não compara valor monetário.</small>
         </label>
       </div>
       <div class="filter-actions"><span id="result-count" aria-live="polite"></span><button id="clear-filters" class="secondary" type="button">Limpar filtros</button></div>

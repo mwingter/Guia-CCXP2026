@@ -81,6 +81,7 @@ const brandFilter = document.querySelector("#brand-filter");
 const activityFilter = document.querySelector("#activity-filter");
 const joinFilter = document.querySelector("#join-filter");
 const rewardFilter = document.querySelector("#reward-filter");
+const sortFilter = document.querySelector("#sort-filter");
 const resultCount = document.querySelector("#result-count");
 const emptyState = document.querySelector("#empty-state");
 
@@ -112,6 +113,14 @@ function renderActivation(activation) {
   card.dataset.types = types;
   card.dataset.how = how;
   card.dataset.reward = rewardStatus;
+  const rewardText = reward.toLocaleLowerCase("pt-BR");
+  card.dataset.rewardPriority = rewardStatus !== "yes"
+    ? "0"
+    : /ranking|primeiras posições|vencedor|vencedora|desempenho|pontuação|pontos/.test(rewardText)
+      ? "3"
+      : /brinde|prêmio|premiação|card|cartão|pin|pôster|baralho|pelúcia|kit/.test(rewardText)
+        ? "2"
+        : "1";
 
   const header = document.createElement("div");
   header.className = "card-head";
@@ -176,13 +185,28 @@ function renderActivation(activation) {
 populateFilter(brandFilter, activations.map(([title, brand]) => brand));
 populateFilter(activityFilter, activations.flatMap(([, , types]) => types.split(", ")));
 populateFilter(joinFilter, activations.map(([, , , how]) => how));
-activations.forEach((activation) => cardsElement.append(renderActivation(activation)));
+activations.forEach((activation, index) => {
+  const card = renderActivation(activation);
+  card.dataset.originalOrder = String(index);
+  cardsElement.append(card);
+});
 document.querySelector("#total-summary").textContent = `${activations.length} experiências compiladas`;
 
 function applyFilters() {
   const query = searchInput.value.trim().toLocaleLowerCase("pt-BR");
+  const cards = [...cardsElement.querySelectorAll(".card")];
+  if (sortFilter.value === "name") {
+    cards.sort((a, b) => a.querySelector("h2").textContent.localeCompare(b.querySelector("h2").textContent, "pt-BR"));
+  } else if (sortFilter.value === "best-rewards") {
+    cards.sort((a, b) => Number(b.dataset.rewardPriority) - Number(a.dataset.rewardPriority)
+      || a.querySelector("h2").textContent.localeCompare(b.querySelector("h2").textContent, "pt-BR"));
+  } else {
+    cards.sort((a, b) => Number(a.dataset.originalOrder) - Number(b.dataset.originalOrder));
+  }
+  cards.forEach((card) => cardsElement.append(card));
+
   let visible = 0;
-  cardsElement.querySelectorAll(".card").forEach((card) => {
+  cards.forEach((card) => {
     const matches = (!query || card.dataset.search.includes(query))
       && (!brandFilter.value || card.dataset.brand === brandFilter.value)
       && (!activityFilter.value || card.dataset.types.split(", ").includes(activityFilter.value))
@@ -196,7 +220,7 @@ function applyFilters() {
 }
 
 searchInput.addEventListener("input", applyFilters);
-[brandFilter, activityFilter, joinFilter, rewardFilter].forEach((control) => {
+[brandFilter, activityFilter, joinFilter, rewardFilter, sortFilter].forEach((control) => {
   control.addEventListener("change", applyFilters);
 });
 document.querySelector("#clear-filters").addEventListener("click", () => {
@@ -205,6 +229,7 @@ document.querySelector("#clear-filters").addEventListener("click", () => {
   activityFilter.value = "";
   joinFilter.value = "";
   rewardFilter.value = "";
+  sortFilter.value = "catalog";
   applyFilters();
   searchInput.focus();
 });
