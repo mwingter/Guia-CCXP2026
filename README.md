@@ -1,2 +1,17 @@
-# Guia-de-Ativa-oes-da-CCXP
-Guia para escolher as melhores ativações da ccxp
+# Guia de Ativações da CCXP26
+
+Guia de bolso para consultar as ativações da CCXP26, comparar atividades e encontrar rapidamente como participar, quais recompensas foram indicadas e o que marcas ofereceram em edições anteriores.
+
+## Publicar no GitHub Pages
+
+O site é estático e não precisa de dependências. Para publicar:
+
+1. Em **Settings → Pages**, selecione **GitHub Actions** como origem de publicação.
+2. Envie as alterações para a branch `main`; o workflow `.github/workflows/pages.yml` publica `index.html` e `experiencias.js` automaticamente.
+3. Consulte o endereço publicado em **Settings → Pages**.
+
+O Pages precisa estar disponível e habilitado para o repositório. Este repositório está privado; a publicação de páginas de repositórios privados depende do plano e das configurações da conta. Não altere a visibilidade sem decidir explicitamente tornar o código público.
+
+## Atualização do guia
+
+As ativações e o histórico são mantidos em `experiencias.js`. Confira a [página oficial da CCXP](https://ccxp.com.br/experiencias/) antes do evento: ela pode ser atualizada, e horários, estoques, filas e regras podem mudar. Os relatos de brindes antigos são apenas referência e não garantem distribuição na CCXP26.
