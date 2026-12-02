@@ -40,6 +40,7 @@
     .filters { position: sticky; z-index: 3; top: 0; margin-bottom: 14px; padding: 13px; border: 1px solid var(--line); border-radius: 14px; background: #10182bf2; box-shadow: 0 8px 24px #0003; backdrop-filter: blur(12px); }
     .filter-grid { display: grid; grid-template-columns: minmax(160px, 2fr) repeat(5, minmax(105px, 1fr)); gap: 9px; }
     label { display: grid; gap: 4px; color: var(--muted); font-size: 11px; font-weight: 700; }
+    .filter-highlight { color: var(--gold); font-size: 13px; font-weight: 800; }
     .filter-help { color: var(--muted); font-size: 10px; font-weight: 400; line-height: 1.35; }
     input, select, button { min-width: 0; min-height: 42px; border: 1px solid #465775; border-radius: 9px; background: #121d32; color: var(--text); font: inherit; }
     input, select { width: 100%; padding: 8px 10px; }
@@ -129,16 +130,16 @@
         <label for="search">Buscar experiência ou marca
           <input id="search" type="search" placeholder="Ex.: Amazon, Harry Potter, foto" autocomplete="off">
         </label>
-        <label for="brand-filter">Marca
+        <label class="filter-highlight" for="brand-filter">Marca
           <select id="brand-filter"><option value="">Todas as marcas</option></select>
         </label>
         <label for="activity-filter">Tipo de atividade
           <select id="activity-filter"><option value="">Todas as atividades</option></select>
         </label>
-        <label for="join-filter">Como participar
+        <label class="filter-highlight" for="join-filter">Como participar
           <select id="join-filter"><option value="">Todas as formas</option></select>
         </label>
-        <label for="reward-filter">Recompensa em 2026
+        <label class="filter-highlight" for="reward-filter">Recompensa em 2026
           <select id="reward-filter">
             <option value="">Todas</option>
             <option value="yes">Recompensa indicada</option>
