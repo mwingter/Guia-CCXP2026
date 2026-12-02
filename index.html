@@ -33,6 +33,10 @@
     main { padding: 18px 0 44px; }
     .notice { margin-bottom: 12px; padding: 12px 14px; border: 1px solid #6c552b; border-radius: 12px; background: #302817; color: #ffe5a5; font-size: 13px; }
     .notice a { color: var(--blue); }
+    .quick-links { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 0 0 14px; }
+    .quick-links strong { margin-right: 2px; color: var(--muted); font-size: 12px; }
+    .quick-links a { display: inline-flex; min-height: 38px; align-items: center; padding: 7px 11px; border: 1px solid #465775; border-radius: 9px; background: var(--panel); font-size: 13px; font-weight: 700; text-decoration: none; }
+    .quick-links a:hover { border-color: var(--gold); }
     .filters { position: sticky; z-index: 3; top: 0; margin-bottom: 14px; padding: 13px; border: 1px solid var(--line); border-radius: 14px; background: #10182bf2; box-shadow: 0 8px 24px #0003; backdrop-filter: blur(12px); }
     .filter-grid { display: grid; grid-template-columns: minmax(160px, 2fr) repeat(5, minmax(105px, 1fr)); gap: 9px; }
     label { display: grid; gap: 4px; color: var(--muted); font-size: 11px; font-weight: 700; }
@@ -111,6 +115,11 @@
   <main>
     <div class="notice"><b>Como usar este catálogo:</b> novas experiências e marcas foram acrescentadas à compilação inicial, incluindo as três ativações da Mentos. O filtro de marca é gerado a partir das marcas identificadas nos cartões, sem opções genéricas de “marca não identificada”. A lista oficial pode ser atualizada e ainda pode conter experiências ausentes; cartões com “detalhes não informados” precisam ser confirmados com o expositor. Confira <a href="https://ccxp.com.br/experiencias/" target="_blank" rel="noopener noreferrer">a fonte oficial</a> para validar a cobertura, horários, fila, estoque e regras. “Não informado” não significa que não haverá brinde. Histórico não é promessa de recompensa em 2026.</div>
     <div class="notice"><b>Histórico de brindes:</b> os relatos anteriores são referências, não confirmação de brindes atuais. Estoques, mecânicas e condições variam; itens vendidos não são tratados como brindes.</div>
+    <nav class="quick-links" aria-label="Links úteis da CCXP">
+      <strong>Links úteis:</strong>
+      <a href="https://ccxp.com.br/app-ccxp/" target="_blank" rel="noopener noreferrer">App da CCXP</a>
+      <a href="https://ccxp-production-files.s3.us-east-1.amazonaws.com/MAPA_SITE_CCXP_26_a2efd772af.pdf" target="_blank" rel="noopener noreferrer">Mapa da CCXP26 (PDF)</a>
+    </nav>
     <section class="filters" aria-label="Filtros de experiências">
       <div class="filter-grid">
         <label for="search">Buscar experiência ou marca
