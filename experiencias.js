@@ -142,12 +142,35 @@ function renderActivation(activation) {
   const header = document.createElement("div");
   header.className = "card-head";
   const titleBlock = document.createElement("div");
+  const titleRow = document.createElement("div");
+  titleRow.className = "title-row";
   const heading = document.createElement("h2");
+  const copyButton = document.createElement("button");
   const brandName = document.createElement("div");
   heading.textContent = title;
+  copyButton.type = "button";
+  copyButton.className = "copy-title";
+  copyButton.textContent = "Copiar";
+  copyButton.setAttribute("aria-label", `Copiar nome da experiência: ${title}`);
+  copyButton.addEventListener("click", async () => {
+    try {
+      await navigator.clipboard.writeText(title);
+      copyButton.textContent = "Copiado";
+      copyButton.setAttribute("aria-label", `Nome copiado: ${title}`);
+    } catch (error) {
+      copyButton.textContent = "Falhou";
+      copyButton.setAttribute("aria-label", `Não foi possível copiar o nome: ${title}`);
+      console.error("Could not copy experience title.", error);
+    }
+    window.setTimeout(() => {
+      copyButton.textContent = "Copiar";
+      copyButton.setAttribute("aria-label", `Copiar nome da experiência: ${title}`);
+    }, 1600);
+  });
   brandName.className = "brand";
   brandName.textContent = brand;
-  titleBlock.append(heading, brandName);
+  titleRow.append(heading, copyButton);
+  titleBlock.append(titleRow, brandName);
   const status = document.createElement("span");
   status.className = `status ${rewardStatus}`;
   status.textContent = rewardStatus === "yes" ? "Recompensa indicada" : "Recompensa não confirmada";

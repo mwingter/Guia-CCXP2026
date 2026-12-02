@@ -57,6 +57,9 @@
     .card[hidden] { display: none; }
     .card-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }
     h2 { margin: 0; font-size: 18px; line-height: 1.25; }
+    .title-row { display: flex; align-items: flex-start; gap: 8px; }
+    .title-row h2 { min-width: 0; flex: 1; }
+    .copy-title { flex: 0 0 auto; min-height: 32px; padding: 4px 8px; font-size: 11px; white-space: nowrap; }
     .brand { margin-top: 4px; color: var(--muted); font-size: 12px; }
     .status { flex: 0 0 auto; padding: 5px 8px; border-radius: 20px; font-size: 10px; font-weight: 750; }
     .status.yes { background: #174a39; color: var(--green); }
@@ -101,6 +104,7 @@
       .details p { color: #222; }
       .history { background: #fff8ed; border-color: #c8b58e; }
       .history p, .sources { color: #222; }
+      .copy-title { display: none; }
       a { color: #164b8b; }
     }
   </style>
@@ -118,7 +122,7 @@
     </div>
   </header>
   <main>
-    <div class="notice"><b>Como usar este catálogo:</b> novas experiências e marcas foram acrescentadas à compilação inicial, incluindo as três ativações da Mentos. O filtro de marca é gerado a partir das marcas identificadas nos cartões, sem opções genéricas de “marca não identificada”. A lista oficial pode ser atualizada e ainda pode conter experiências ausentes; cartões com “detalhes não informados” precisam ser confirmados com o expositor. Confira <a href="https://ccxp.com.br/experiencias/" target="_blank" rel="noopener noreferrer">a fonte oficial</a> para validar a cobertura, horários, fila, estoque e regras. “Não informado” não significa que não haverá brinde. Histórico não é promessa de recompensa em 2026.</div>
+    <div class="notice"><b>Como usar:</b> Busque ou filtre por marca, atividade, participação ou recompensa. Horários, filas e brindes podem mudar; confirme os detalhes na <a href="https://ccxp.com.br/experiencias/" target="_blank" rel="noopener noreferrer">fonte oficial</a> e no estande.</div>
     <div class="notice"><b>Histórico de brindes:</b> os relatos anteriores são referências, não confirmação de brindes atuais. Estoques, mecânicas e condições variam; itens vendidos não são tratados como brindes.</div>
     <nav class="quick-links" aria-label="Links úteis da CCXP">
       <strong>Links úteis:</strong>
@@ -163,6 +167,12 @@
   <footer>
     Fonte oficial: <a href="https://ccxp.com.br/experiencias/" target="_blank" rel="noopener noreferrer">ccxp.com.br/experiencias</a>. Os detalhes das ativações são de responsabilidade dos expositores. <button id="print-page" class="secondary" type="button">Imprimir / salvar em PDF</button>
   </footer>
-  <script src="experiencias.js?v=2"></script>
+  <script>
+    (() => {
+      const script = document.createElement("script");
+      script.src = `experiencias.js?v=${Date.now()}`;
+      document.body.append(script);
+    })();
+  </script>
 </body>
 </html>
