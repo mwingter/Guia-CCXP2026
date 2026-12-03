@@ -198,6 +198,7 @@ function renderActivation(activation) {
   card.dataset.types = types;
   card.dataset.how = how;
   card.dataset.reward = rewardStatus;
+  card.dataset.hasSchedulingLink = sourceIds.some((sourceId) => participationLinkLabels[sourceId] === "Agendamento") ? "1" : "0";
   const rewardText = reward.toLocaleLowerCase("pt-BR");
   card.dataset.rewardPriority = rewardStatus !== "yes"
     ? "0"
@@ -309,9 +310,12 @@ function applyFilters() {
   const cards = [...cardsElement.querySelectorAll(".card")];
   if (sortFilter.value === "name") {
     cards.sort((a, b) => a.querySelector("h2").textContent.localeCompare(b.querySelector("h2").textContent, "pt-BR"));
-  } else if (sortFilter.value === "best-rewards") {
+  } else if (sortFilter.value === "rewards") {
     cards.sort((a, b) => Number(b.dataset.rewardPriority) - Number(a.dataset.rewardPriority)
       || a.querySelector("h2").textContent.localeCompare(b.querySelector("h2").textContent, "pt-BR"));
+  } else if (sortFilter.value === "has-scheduling-link") {
+    cards.sort((a, b) => Number(b.dataset.hasSchedulingLink) - Number(a.dataset.hasSchedulingLink)
+      || Number(a.dataset.originalOrder) - Number(b.dataset.originalOrder));
   } else {
     cards.sort((a, b) => Number(a.dataset.originalOrder) - Number(b.dataset.originalOrder));
   }
