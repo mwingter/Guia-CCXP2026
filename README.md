@@ -15,3 +15,5 @@ O Pages precisa estar disponível e habilitado para o repositório. Este reposit
 ## Atualização do guia
 
 As ativações e o histórico são mantidos em `experiencias.js`. Confira a [página oficial da CCXP](https://ccxp.com.br/experiencias/) antes do evento: ela pode ser atualizada, e horários, estoques, filas e regras podem mudar. Os relatos de brindes antigos são apenas referência e não garantem distribuição na CCXP26.
+
+Relatos de visitantes sobre a CCXP26 são identificados como tal. Links de cadastro enviados por visitantes não são considerados oficiais sem confirmação independente; mantenha o aviso correspondente no site e recomende validar o domínio nos canais da marca antes de inserir dados pessoais.
