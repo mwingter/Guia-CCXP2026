@@ -203,7 +203,15 @@ function renderActivation(activation) {
   card.dataset.types = types;
   card.dataset.how = how;
   card.dataset.reward = rewardStatus;
-  card.dataset.hasParticipationLink = sourceIds.some((sourceId) => sourceId.startsWith("reg")) ? "1" : "0";
+  const hasParticipationLink = sourceIds.some((sourceId) => sourceId.startsWith("reg"));
+  card.dataset.hasParticipationLink = hasParticipationLink ? "1" : "0";
+  if (hasParticipationLink) {
+    card.classList.add("has-link");
+    const linkBadge = document.createElement("span");
+    linkBadge.className = "link-badge";
+    linkBadge.textContent = "Com link";
+    card.append(linkBadge);
+  }
   const rewardText = reward.toLocaleLowerCase("pt-BR");
   card.dataset.rewardPriority = rewardStatus !== "yes"
     ? "0"
