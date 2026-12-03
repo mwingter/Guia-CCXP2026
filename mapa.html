@@ -39,8 +39,13 @@
     #map-stage { position: absolute; inset: 0; transform-origin: 0 0; will-change: transform; user-select: none; }
     #map-image { display: block; width: 100%; height: 100%; pointer-events: none; }
     #map-pins { position: absolute; inset: 0; }
-    .map-pin { position: absolute; width: 19px; height: 19px; padding: 0; border: 3px solid #fff; border-radius: 50%; background: #e83d50; box-shadow: 0 1px 5px #000b; transform: translate(-50%, -50%); cursor: pointer; }
-    .map-pin:hover, .map-pin:focus-visible, .map-pin.active { z-index: 2; background: #ffb82e; }
+    .map-pin { position: absolute; width: 26px; height: 26px; padding: 0; border: 0; border-radius: 50%; background: transparent; transform: translate(-50%, -50%) scale(var(--pin-scale, 1)); cursor: pointer; }
+    .map-pin::before { position: absolute; top: 50%; left: 50%; width: 8px; height: 8px; border: 1px solid #fff; border-radius: 50%; background: #e83d50; box-shadow: 0 1px 4px #000b; content: ""; transform: translate(-50%, -50%); }
+    .map-pin:hover::before, .map-pin:focus-visible::before { background: #ffb82e; }
+    .map-pin:focus-visible { outline: 2px solid #fff; outline-offset: 1px; }
+    .map-pin.active { z-index: 2; }
+    .map-pin.active::before { top: 0; width: 16px; height: 16px; border-width: 2px; background: #ffb82e; transform: translateX(-50%); }
+    .map-pin.active::after { position: absolute; top: 6px; left: 50%; width: 11px; height: 8px; clip-path: polygon(0 0, 100% 0, 50% 100%); background: #ffb82e; content: ""; transform: translateX(-50%); }
     .map-pin-label { position: absolute; top: calc(100% + 5px); left: 50%; display: none; width: max-content; max-width: 180px; padding: 3px 6px; border-radius: 5px; background: #10182beF; color: #fff; font: 700 10px/1.25 system-ui, sans-serif; text-align: center; white-space: normal; transform: translateX(-50%); }
     .map-pin:hover .map-pin-label, .map-pin:focus-visible .map-pin-label, .map-pin.active .map-pin-label { display: block; }
     .selection { margin-top: 12px; padding: 12px 14px; border: 1px solid var(--line); border-radius: 10px; background: var(--panel); }
@@ -58,7 +63,7 @@
     <div>
       <div class="eyebrow">CCXP26 · GUIA DE BOLSO</div>
       <h1>Mapa interativo</h1>
-      <p>Encontre os estandes identificados na planta simplificada e aproxime para ver cada localização.</p>
+      <p>Encontre os estandes na planta. No celular, arraste com um dedo para mover e use dois dedos para aproximar ou afastar.</p>
     </div>
   </header>
   <main>
@@ -74,7 +79,7 @@
       </div>
     </nav>
     <p class="notice">Mapa simplificado não oficial, sujeito a alterações. Os pins são aproximados e indicam estandes localizados pelo nome na planta; atividades sem estande identificável não têm pin.</p>
-    <div id="map-viewport" class="map-viewport" tabindex="0" aria-label="Mapa da CCXP26. Arraste para mover e selecione um pin para aproximar.">
+    <div id="map-viewport" class="map-viewport" tabindex="0" aria-label="Mapa da CCXP26. Arraste para mover, use pinça para aproximar ou afastar e selecione um pin para centralizar.">
       <div id="map-stage">
         <img id="map-image" src="assets/mapa-ccxp26.png" alt="Planta simplificada da CCXP26, com estandes, palcos, áreas de alimentação e serviços." draggable="false">
         <div id="map-pins" aria-label="Estandes com localização identificada"></div>
