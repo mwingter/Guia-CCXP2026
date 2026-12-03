@@ -262,6 +262,16 @@ function renderActivation(activation) {
   howTag.className = "chip";
   howTag.textContent = `Como participar: ${how}`;
   tags.append(howTag);
+  const mapLocation = window.CCXP_MAP_LOCATIONS[brand];
+  if (mapLocation) {
+    const mapLink = document.createElement("a");
+    const params = new URLSearchParams({ brand, experience: title });
+    mapLink.className = "map-link";
+    mapLink.href = `mapa.html?${params}`;
+    mapLink.textContent = "Ver no mapa";
+    mapLink.setAttribute("aria-label", `Ver onde fica ${title} no mapa`);
+    tags.append(mapLink);
+  }
 
   const details = document.createElement("div");
   details.className = "details";
