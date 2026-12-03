@@ -160,10 +160,15 @@ const participationLinkLabels = {
 function makeSection(title, content, linkIds = []) {
   const section = document.createElement("section");
   const heading = document.createElement("h3");
-  const paragraph = document.createElement("p");
   heading.textContent = title;
-  paragraph.textContent = content;
-  section.append(heading, paragraph);
+  section.append(heading);
+  const normalizedContent = content.trim().toLocaleLowerCase("pt-BR");
+  const repeatsLinkLabel = linkIds.some((sourceId) => participationLinkLabels[sourceId].toLocaleLowerCase("pt-BR") === normalizedContent);
+  if (normalizedContent && !repeatsLinkLabel) {
+    const paragraph = document.createElement("p");
+    paragraph.textContent = content;
+    section.append(paragraph);
+  }
   linkIds.forEach((sourceId) => {
     const [sourceLabel, url] = sources[sourceId];
     const linkParagraph = document.createElement("p");
