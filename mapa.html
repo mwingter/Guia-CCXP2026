@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#10182b">
+  <meta name="description" content="Mapa simplificado interativo da CCXP26, com pins e zoom para localizar ativações.">
+  <link rel="icon" href="data:,">
+  <title>Mapa interativo da CCXP26</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #0b1020;
+      --panel: #151f34;
+      --line: #34425d;
+      --text: #f5f7fb;
+      --muted: #bac6d9;
+      --gold: #ffd16a;
+      --blue: #a9ceff;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--bg); color: var(--text); font: 15px/1.55 system-ui, -apple-system, "Segoe UI", sans-serif; }
+    a { color: var(--blue); }
+    header { padding: 22px 16px; background: linear-gradient(145deg, #1c2b50, #111a2e); border-bottom: 1px solid var(--line); }
+    main, header > div, footer { width: min(100% - 24px, 1180px); margin-inline: auto; }
+    h1 { margin: 4px 0 7px; font-size: clamp(26px, 5vw, 38px); line-height: 1.12; }
+    header p { margin: 0; color: #c4cee0; }
+    .eyebrow { color: var(--gold); font-size: 11px; font-weight: 800; letter-spacing: .14em; }
+    main { padding: 16px 0 28px; }
+    .toolbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 10px; }
+    .toolbar-links, .zoom-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+    .button { display: inline-flex; min-height: 40px; align-items: center; justify-content: center; padding: 7px 11px; border: 1px solid #465775; border-radius: 9px; background: var(--panel); color: var(--blue); font: inherit; font-size: 13px; font-weight: 700; text-decoration: none; cursor: pointer; }
+    .button:hover { border-color: var(--gold); }
+    .button:focus-visible, a:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+    .zoom-controls button { min-width: 42px; }
+    .notice { margin: 0 0 12px; padding: 10px 12px; border: 1px solid #6c552b; border-radius: 10px; background: #302817; color: #ffe5a5; font-size: 13px; }
+    .map-viewport { position: relative; width: 100%; aspect-ratio: 4678 / 3309; overflow: hidden; border: 1px solid var(--line); border-radius: 12px; background: #f5f0e2; cursor: grab; touch-action: none; }
+    .map-viewport.dragging { cursor: grabbing; }
+    #map-stage { position: absolute; inset: 0; transform-origin: 0 0; will-change: transform; user-select: none; }
+    #map-image { display: block; width: 100%; height: 100%; pointer-events: none; }
+    #map-pins { position: absolute; inset: 0; }
+    .map-pin { position: absolute; width: 19px; height: 19px; padding: 0; border: 3px solid #fff; border-radius: 50%; background: #e83d50; box-shadow: 0 1px 5px #000b; transform: translate(-50%, -50%); cursor: pointer; }
+    .map-pin:hover, .map-pin:focus-visible, .map-pin.active { z-index: 2; background: #ffb82e; }
+    .map-pin-label { position: absolute; top: calc(100% + 5px); left: 50%; display: none; width: max-content; max-width: 180px; padding: 3px 6px; border-radius: 5px; background: #10182beF; color: #fff; font: 700 10px/1.25 system-ui, sans-serif; text-align: center; white-space: normal; transform: translateX(-50%); }
+    .map-pin:hover .map-pin-label, .map-pin:focus-visible .map-pin-label, .map-pin.active .map-pin-label { display: block; }
+    .selection { margin-top: 12px; padding: 12px 14px; border: 1px solid var(--line); border-radius: 10px; background: var(--panel); }
+    .selection h2 { margin: 0 0 3px; color: var(--gold); font-size: 16px; }
+    .selection p { margin: 0; color: var(--muted); font-size: 13px; }
+    footer { padding-bottom: 24px; color: var(--muted); font-size: 12px; }
+    @media (max-width: 600px) {
+      main, header > div, footer { width: min(100% - 18px, 1180px); }
+      .toolbar { align-items: flex-start; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div>
+      <div class="eyebrow">CCXP26 · GUIA DE BOLSO</div>
+      <h1>Mapa interativo</h1>
+      <p>Encontre os estandes identificados na planta simplificada e aproxime para ver cada localização.</p>
+    </div>
+  </header>
+  <main>
+    <nav class="toolbar" aria-label="Navegação e controles do mapa">
+      <div class="toolbar-links">
+        <a class="button" href="index.html">Voltar às ativações</a>
+        <a class="button" href="assets/mapa-ccxp26.pdf" target="_blank" rel="noopener noreferrer">Abrir mapa em PDF</a>
+      </div>
+      <div class="zoom-controls" aria-label="Controles de zoom">
+        <button id="zoom-in" class="button" type="button" aria-label="Aumentar zoom">+</button>
+        <button id="zoom-out" class="button" type="button" aria-label="Diminuir zoom">−</button>
+        <button id="reset-map" class="button" type="button">Ver mapa completo</button>
+      </div>
+    </nav>
+    <p class="notice">Mapa simplificado não oficial, sujeito a alterações. Os pins são aproximados e indicam estandes localizados pelo nome na planta; atividades sem estande identificável não têm pin.</p>
+    <div id="map-viewport" class="map-viewport" tabindex="0" aria-label="Mapa da CCXP26. Arraste para mover e selecione um pin para aproximar.">
+      <div id="map-stage">
+        <img id="map-image" src="assets/mapa-ccxp26.png" alt="Planta simplificada da CCXP26, com estandes, palcos, áreas de alimentação e serviços." draggable="false">
+        <div id="map-pins" aria-label="Estandes com localização identificada"></div>
+      </div>
+    </div>
+    <section class="selection" aria-live="polite">
+      <h2 id="selected-title">Mapa completo</h2>
+      <p id="selected-location">Selecione um pin para ver o estande ou use “Ver no mapa” em uma experiência.</p>
+    </section>
+  </main>
+  <footer>
+    Imagem e mapa simplificado: GA ao Quadrado. Planta não oficial e sujeita a alterações.
+  </footer>
+  <script src="mapa-dados.js"></script>
+  <script src="mapa.js"></script>
+</body>
+</html>
